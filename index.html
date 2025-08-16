@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rovi ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4b5c, #ff758c);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Dancing Script', cursive;
+        color: white;
+        text-align: center;
+    }
+    .message {
+        font-size: 2rem;
+        max-width: 90%;
+        cursor: pointer;
+        animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.7);
+        animation: floatHearts 6s linear infinite;
+        font-size: 20px;
+    }
+    @keyframes floatHearts {
+        0% { transform: translateY(0) rotate(0); opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="message" id="messageBox">
+    Enna link ntu paakreeenga huh?
+</div>
+
+<script>
+    const messages = [
+        "Enna link ntu paakreeenga huh?",
+        "Even irdk!!!!!!",
+        "Shrrrrrrrrrr",
+        "Happpiestt birthday Roviiiiii🧝",
+        "Ik you’re going thro’ alott and thats going to be alright very soon and urdk how strong you’re 😏",
+        "U have me to supply oxygen if you feel suffocated and uk i can make magics happen as well🦹‍♂️",
+        "Pothummm lahhh?",
+        "Huhhhh!???",
+        "Thatttss okayy you’re getting older handsome 🙂‍↔️",
+        "Kadesi aaawhh!!",
+        "Happiesttt birthday my strongestt favvvvvvvvvvvvvvvv💗"
+    ];
+
+    let index = 0;
+    const box = document.getElementById("messageBox");
+
+    box.addEventListener("click", () => {
+        index++;
+        if (index < messages.length) {
+            box.innerHTML = messages[index];
+        }
+    });
+
+    // Hearts animation
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+</body>
+</html>
